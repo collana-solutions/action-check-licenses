@@ -16,6 +16,11 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      # groups default to `applies-to: version-updates`, so security PRs need their own entry.
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -23,5 +28,9 @@ updates:
       interval: "weekly"
     groups:
       github-actions:
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
